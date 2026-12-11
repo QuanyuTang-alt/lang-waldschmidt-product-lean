@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Lang–Waldschmidt product-form counterexample"
+  description: >-
+    Lean formalization of eventual admissibility and a sharp asymptotic equivalent
+    for an explicit eight-pair counterexample family to the product-form
+    Lang–Waldschmidt lower bound.
+  authors: ["Quanyu Tang", "Lei Wu", "Shenhao Xu"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Quanyu Tang"]
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J86"]
+sources:
+  - title: "A counterexample to the Lang–Waldschmidt conjecture in its product form"
+    authors: ["Quanyu Tang", "Lei Wu", "Shenhao Xu"]
+    type: "manuscript"
+    relationship: "formalizes"
+    location: "Author-supplied manuscript, Section 6, main theorem (thm:main)"
+    note: "Source snapshot SHA-256: 806127b089efc5150dfc4bc98d1ceeb13649b81432381edc5c79b7427ce1af46. The manuscript is not distributed in this repository."
+  - title: "Open Diophantine problems"
+    authors: ["Michel Waldschmidt"]
+    type: "article"
+    id: "10.17323/1609-4514-2004-4-1-245-305"
+    location: "Moscow Mathematical Journal 4 (2004), 245–305, Conjecture 2.5, p. 257"
+    relationship: "background"
+related_formalizations: []
+status:
+  scope: "The full main asymptotic theorem and its explicit limit constant are proved. Separate corollaries and the general conjecture are not selected for formalization."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["Doubao"]
+      framework: "Doubao Work"
+      tool_setup: "Lean, Lake, Mathlib and local command-line checks"
+      prompting_notes: "Formalize the full author-supplied main theorem, following the informal proof, without additional hypotheses or axioms."
+  notes: "The authors supplied the informal proof and theorem scope. Doubao wrote and checked the Lean development."
+fidelity:
+  divergences: "The sequence is defined on all naturals and the same at-infinity filter ignores n < 120. Fin 8 uses zero-based indexing. The selected declaration uses the manuscript’s equivalent quotient-tends-to-one statement."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Source correspondence checked as part of implementation; no independent human or Palomar editorial review is claimed."
+alignment:
+  namespace: "LangWaldschmidt"
+  statements:
+    - source: "Section 6, main theorem (thm:main)"
+      lean: "LangWaldschmidt.main_result"
+      module: "Solution"
+      status: "proved"
+      note: "Both eventual admissibility and the claimed asymptotic equivalent, with the original quantifier order."
+acknowledgements: "Lean and Mathlib contributors."

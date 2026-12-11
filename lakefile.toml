@@ -1,0 +1,15 @@
+name = "lang_waldschmidt_product"
+version = "0.1.0"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0-rc2"
+
+[[lean_lib]]
+name = "Solution"
+globs = ["Solution", "LangWaldschmidt.+"]
+
+[[lean_lib]]
+name = "Challenge"
