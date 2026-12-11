@@ -1,6 +1,6 @@
 # A counterexample to the Lang–Waldschmidt product bound
 
-Quanyu Tang, Lei Wu, and Shenhao Xu supplied the mathematical proof. Doubao and Codex assisted with its Lean formalization.
+The authors are Quanyu Tang, Lei Wu, Shenhao Xu. Doubao and Codex assisted with the Lean formalization of their proof.
 
 ## Main theorem
 
