@@ -13,7 +13,7 @@ namespace LangWaldschmidt
 lemma bases_pos {n : ℕ} (hn : 120 ≤ n) (i : Fin 8) : 0 < bases n i := by
   have hx : (120 : ℤ) ≤ n := by exact_mod_cast hn
   have hx2 : (120 : ℤ)^2 ≤ (n : ℤ)^2 := by gcongr
-  fin_cases i <;> simp [bases, Matrix.cons_val_zero, Matrix.cons_val_succ] <;> linarith
+  fin_cases i <;> simp [bases, Matrix.cons_val_zero] <;> linarith
 
 lemma exponents_ne_zero {n : ℕ} (hn : 120 ≤ n) (i : Fin 8) : exponents n i ≠ 0 := by
   have hx : (120 : ℤ) ≤ n := by exact_mod_cast hn
@@ -32,7 +32,7 @@ lemma tendsto_inv_nat : Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹) atTop (𝓝 0) 
 lemma maxExponent_eq (n : ℕ) : maxExponent n = 10296594 * (n : ℤ) + 409003595 := by
   have hn : (0 : ℤ) ≤ n := Int.natCast_nonneg _
   have h2 : |exponents n 1| = 10296594 * (n : ℤ) + 409003595 := by
-    simp only [exponents, Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.cons_val_succ]
+    simp only [exponents, Matrix.cons_val_one, Matrix.cons_val_zero]
     rw [abs_of_neg (by omega)]
     ring
   apply le_antisymm
@@ -85,7 +85,7 @@ private lemma base_limit (i : Fin 8) :
   filter_upwards [eventually_large] with n hn
   have hx : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
   fin_cases i <;>
-    simp [shifts, bases, baseScale, Matrix.cons_val_zero, Matrix.cons_val_succ] <;>
+    simp [shifts, bases, baseScale, Matrix.cons_val_zero] <;>
     field_simp [hx.ne'] <;> ring
 
 private lemma exponent_limit (i : Fin 8) :
@@ -95,7 +95,7 @@ private lemma exponent_limit (i : Fin 8) :
   filter_upwards [eventually_large] with n hn
   have hx : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
   fin_cases i <;>
-    simp [offsets, exponents, expScale, expLead, Matrix.cons_val_zero, Matrix.cons_val_succ] <;>
+    simp [offsets, exponents, expScale, expLead, Matrix.cons_val_zero] <;>
     field_simp [hx.ne'] <;> ring
 
 lemma height_limit : Tendsto (fun n : ℕ ↦ (height n : ℝ) / (n : ℝ)^15) atTop (𝓝 W) := by

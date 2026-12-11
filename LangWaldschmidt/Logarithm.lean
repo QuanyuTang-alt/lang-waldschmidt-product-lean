@@ -90,7 +90,7 @@ lemma log_value {n : ℕ} (hn : 120 ≤ n) :
   rw [hhalf]
   unfold L
   field_simp [hx0.ne']
-  <;> ring
+  ring
 
 private def ell (n : ℕ) : ℝ := Real.log (value n : ℝ)
 
@@ -114,9 +114,9 @@ private lemma scaled_log_limit : Tendsto (fun n : ℕ ↦ (n : ℝ)^16 * ell n) 
   have hl : (n : ℝ)^16*(M*scaledLog (60/(n : ℝ))) + d =
       ((n : ℝ)^16*M) * (scaledLog (60/(n : ℝ)) + κ*(60/(n : ℝ))^16) := by
     unfold d
-    field_simp [hx0.ne'] <;> ring
+    field_simp [hx0.ne']
   have hr : 10*M*60^18*((n : ℝ)⁻¹)^2 = ((n : ℝ)^16*M)*(10*(60/(n : ℝ))^18) := by
-    field_simp [hx0.ne'] <;> ring
+    field_simp [hx0.ne']
   rwa [hl, hr]
 
 private lemma log_limit : Tendsto ell atTop (𝓝 0) := by

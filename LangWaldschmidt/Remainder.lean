@@ -18,13 +18,13 @@ def κ : ℝ := 23 / 14745600
 /-- The six nodes in the finite moment calculation. -/
 def nodes : Fin 6 → ℝ := ![0, 3/20, 1/4, 5/8, 11/12, 1]
 
-/-- The weights in the finite moment calculation. -/
+/-- The manuscript's logarithmic coefficients `c_y`, in the order of `nodes`. -/
 def weights : Fin 6 → ℝ := ![47/495, 15625/66861, -143/216, -2048/17955, -729/14168, 229/459]
 
 /-- The odd logarithm on the interval `(-1, 1)`. -/
 def oddLog (z : ℝ) : ℝ := 1 / 2 * Real.log ((1 + z) / (1 - z))
 
-/-- The exact expression for the logarithm of the rational product divided by `M`. -/
+/-- The manuscript's `F(1/u)` for `0 < u < 1`. Integer specialization uses `u = 60/n`. -/
 def scaledLog (u : ℝ) : ℝ :=
   (oddLog u - 2 * oddLog (u / 2)) / u +
     ∑ j : Fin 6, weights j * Real.log (1 - nodes j * u ^ 2)
@@ -82,7 +82,9 @@ lemma scaledLog_bound {u : ℝ} (hu : 0 < u) (hu' : u ≤ 1/2) :
     |scaledLog u + κ*u^16| ≤ 10*u^18 := by
   have h1 := oddLog_bound hu.le hu'
   have h2 := oddLog_bound (z := u/2) (by positivity) (by linarith)
-  have hpow : (u/2)^19 ≤ u^19 := by gcongr <;> linarith
+  have hpow : (u/2)^19 ≤ u^19 := by
+    gcongr
+    linarith
   let E : ℝ := (oddLog u - P u) - 2*(oddLog (u/2) - P (u/2))
   have hE : |E/u| ≤ 6*u^18 := by
     rw [abs_div, abs_of_pos hu, div_le_iff₀ hu]

@@ -17,8 +17,8 @@ sources:
     authors: ["Quanyu Tang", "Lei Wu", "Shenhao Xu"]
     type: "manuscript"
     relationship: "formalizes"
-    location: "Author-supplied manuscript, Section 6, main theorem (thm:main)"
-    note: "Source snapshot SHA-256: 806127b089efc5150dfc4bc98d1ceeb13649b81432381edc5c79b7427ce1af46. The manuscript is not distributed in this repository."
+    location: "Main theorem (thm:main), the eight pairs (tab:pairs), and the asymptotic equivalent (eq:normalized)"
+    note: "Author-supplied file 2.5_v1.tex, SHA-256 52516f5cc8a7942e75d035d94a7c22761b3abe869c6695a82e1a61291cbca119."
   - title: "Open Diophantine problems"
     authors: ["Michel Waldschmidt"]
     type: "article"
@@ -27,10 +27,17 @@ sources:
     relationship: "background"
 related_formalizations: []
 status:
-  scope: "The full main asymptotic theorem and its explicit limit constant are proved. Separate corollaries and the general conjecture are not selected for formalization."
+  scope: "Comparator selects the full main theorem. The proof gives an explicit positive asymptotic constant and derives eventual violation of the proposed lower bound for this family for every 0 < ε < 2/15 and C > 0."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LangWaldschmidt.main_result"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
 automation:
   methods:
     - method: "agent"
@@ -38,17 +45,21 @@ automation:
       framework: "Doubao Work"
       tool_setup: "Lean, Lake, Mathlib and local command-line checks"
       prompting_notes: "Formalize the full author-supplied main theorem, following the informal proof, without additional hypotheses or axioms."
-  notes: "The authors supplied the informal proof and theorem scope. Doubao wrote and checked the Lean development."
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean, Lake, Mathlib, and exact rational arithmetic"
+  notes: "Doubao assisted with the initial Lean proof from the authors' manuscript. Codex checked its correspondence with the manuscript and formalized the table check and the product-bound corollary."
 fidelity:
-  divergences: "The sequence is defined on all naturals and the same at-infinity filter ignores n < 120. Fin 8 uses zero-based indexing. The selected declaration uses the manuscript’s equivalent quotient-tends-to-one statement."
+  divergences: "The sequence uses natural numbers at the atTop filter and Fin 8 indexes the rows from zero. The selected statement expresses asymptotic equivalence as a quotient tending to one. The proof checks the finite Taylor coefficient identity directly, and uses the cutoff n ≥ 120 for its logarithmic estimates."
 review:
-  status: "self-assessed"
-  reviewers: []
-  notes: "Source correspondence checked as part of implementation; no independent human or Palomar editorial review is claimed."
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: "The implementation audit checks all eight table rows over the rationals, the type of the selected theorem, and the axioms used by its proof and corollary."
 alignment:
   namespace: "LangWaldschmidt"
   statements:
-    - source: "Section 6, main theorem (thm:main)"
+    - source: "Main theorem (thm:main and eq:normalized)"
       lean: "LangWaldschmidt.main_result"
       module: "Solution"
       status: "proved"

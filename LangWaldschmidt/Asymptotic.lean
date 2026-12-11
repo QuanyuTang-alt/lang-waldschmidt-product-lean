@@ -37,7 +37,7 @@ private lemma normalized_factorization (ε : ℝ) {n : ℕ} (hn : 120 ≤ n) :
   rw [Real.div_rpow hT.le (pow_nonneg hx.le _), ← hpower]
   have hp := Real.rpow_pos_of_pos hx (-2 + 15*ε)
   field_simp [hx.ne', hp.ne', hB.ne']
-  <;> ring
+  ring
 
 /-- The normalized expression divided by the stated power tends to the explicit constant. -/
 lemma normalized_limit (ε : ℝ) :
